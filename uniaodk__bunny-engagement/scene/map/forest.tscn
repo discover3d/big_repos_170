@@ -1,0 +1,85 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://scene/map/forest.gd" type="Script" id=2]
+[ext_resource path="res://scene/floor/floor_01.tscn" type="PackedScene" id=4]
+[ext_resource path="res://sprite/hill_close_parallax.png" type="Texture" id=5]
+[ext_resource path="res://sprite/clouds.png" type="Texture" id=6]
+[ext_resource path="res://sprite/sky.png" type="Texture" id=7]
+[ext_resource path="res://sprite/hill_far_parallax.png" type="Texture" id=8]
+
+[node name="forest" type="Node2D" groups=["map"]]
+scale = Vector2( 2, 2 )
+script = ExtResource( 2 )
+
+[node name="parallax" type="Node2D" parent="."]
+position = Vector2( 0, -72 )
+
+[node name="sky" type="Sprite" parent="parallax"]
+position = Vector2( 0, 139 )
+scale = Vector2( 0.5, 0.8 )
+texture = ExtResource( 7 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 1280, 640 )
+
+[node name="hill_far" type="Sprite" parent="parallax"]
+position = Vector2( 0, 72 )
+texture = ExtResource( 8 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 1280, 360 )
+
+[node name="clouds" type="Sprite" parent="parallax"]
+position = Vector2( 0, 66 )
+texture = ExtResource( 6 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 1280, 360 )
+
+[node name="hill_close" type="Sprite" parent="parallax"]
+position = Vector2( 0, 15 )
+texture = ExtResource( 5 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 1280, 360 )
+
+[node name="box_spawn" type="Node2D" parent="."]
+position = Vector2( 306.008, -35.4918 )
+
+[node name="bird_spawn" type="Node2D" parent="."]
+position = Vector2( 312, -127.5 )
+
+[node name="ration_spawn" type="Node2D" parent="."]
+position = Vector2( 309.367, -20.4984 )
+
+[node name="ration_set_spawn" type="Node2D" parent="."]
+position = Vector2( 308, -20 )
+
+[node name="tree_tire_spawn" type="Node2D" parent="."]
+position = Vector2( 292, -196 )
+
+[node name="special_item_spawn" type="Node2D" parent="."]
+position = Vector2( 308, -24 )
+
+[node name="floor" parent="." instance=ExtResource( 4 )]
+
+[node name="timer_box_spawn" type="Timer" parent="."]
+autostart = true
+
+[node name="timer_bird_spawn" type="Timer" parent="."]
+autostart = true
+
+[node name="timer_ration_spawn" type="Timer" parent="."]
+autostart = true
+
+[node name="timer_ration_set_spawn" type="Timer" parent="."]
+autostart = true
+
+[node name="timer_tree_tire_spawn" type="Timer" parent="."]
+autostart = true
+
+[node name="timer_special_item_spawn" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="timer_box_spawn" to="." method="_on_timer_box_spawn_timeout"]
+[connection signal="timeout" from="timer_bird_spawn" to="." method="_on_timer_bird_spawn_timeout"]
+[connection signal="timeout" from="timer_ration_spawn" to="." method="_on_timer_ration_spawn_timeout"]
+[connection signal="timeout" from="timer_ration_set_spawn" to="." method="_on_timer_ration_set_spawn_timeout"]
+[connection signal="timeout" from="timer_tree_tire_spawn" to="." method="_on_timer_tree_tire_spawn_timeout"]
+[connection signal="timeout" from="timer_special_item_spawn" to="." method="_on_timer_special_item_spawn_timeout"]

@@ -1,0 +1,7 @@
+{
+    "search.exclude": {
+        ".import": true,
+        "docs": true,
+    },
+    "godotTools.editorPath.godot3": "/Applications/Godot.app",
+}

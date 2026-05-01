@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dd25v7g4e3kd3"]
+
+[ext_resource type="PackedScene" uid="uid://dmfprr35y8ng8" path="res://addons/RosettaCore/prefab/FreeTopDown/FreeTopDownPlayer.tscn" id="1_lwreo"]
+
+[sub_resource type="GDScript" id="GDScript_3b07g"]
+script/source = "extends Node2D
+
+
+func _ready() -> void:
+	$Player.activate()
+"
+
+[node name="TopDown" type="Node2D"]
+script = SubResource("GDScript_3b07g")
+
+[node name="Player" parent="." instance=ExtResource("1_lwreo")]
+position = Vector2(445, 282)
+
+[node name="Level" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[editable path="Player"]

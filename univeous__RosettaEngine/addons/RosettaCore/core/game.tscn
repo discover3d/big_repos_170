@@ -1,0 +1,216 @@
+[gd_scene load_steps=14 format=3 uid="uid://bo4nbuc4s7ewm"]
+
+[ext_resource type="Script" path="res://addons/RosettaCore/core/game.gd" id="1_hyrne"]
+[ext_resource type="Script" path="res://addons/RosettaCore/core/game_state.gd" id="2_re7mo"]
+[ext_resource type="Script" path="res://addons/RosettaCore/core/main_screen.gd" id="3_8nr4a"]
+[ext_resource type="Script" path="res://addons/RosettaCore/core/Settings.gd" id="15_h4if5"]
+[ext_resource type="Script" path="res://addons/RosettaCore/prefab/features/hit_stop.gd" id="17_nmxwi"]
+[ext_resource type="Script" path="res://addons/RosettaCore/core/Sounds.gd" id="18_3og0s"]
+[ext_resource type="AudioBusLayout" uid="uid://b6hwhsedxv4v" path="res://default_bus_layout.tres" id="19_3pwby"]
+[ext_resource type="Script" path="res://addons/RosettaCore/ReferenceStash.gd" id="22_ndut1"]
+[ext_resource type="Script" path="res://addons/RosettaCore/core/RuntimeState.gd" id="23_2b4hk"]
+
+[sub_resource type="Animation" id="Animation_hyt7v"]
+resource_name = "FadeToTrack1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bgm/Track1:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.210224, 1),
+"update": 0,
+"values": [-80.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bgm/Track2:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(5.65686, 1),
+"update": 0,
+"values": [0.0, -80.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bgm/Track2:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_wsn78"]
+resource_name = "FadeToTrack2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bgm/Track1:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(5.65685, 1),
+"update": 0,
+"values": [0.0, -80.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bgm/Track1:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bgm/Track2:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.217638, 1),
+"update": 0,
+"values": [-80.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_tnn57"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bgm/Track1:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bgm/Track2:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bgm/Track2:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bgm/Track1:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_taitq"]
+_data = {
+"FadeToTrack1": SubResource("Animation_hyt7v"),
+"FadeToTrack2": SubResource("Animation_wsn78"),
+"RESET": SubResource("Animation_tnn57")
+}
+
+[node name="Game" type="Node"]
+script = ExtResource("1_hyrne")
+
+[node name="State" type="Node" parent="."]
+script = ExtResource("2_re7mo")
+
+[node name="MainScreen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_8nr4a")
+
+[node name="ScreenLayer" type="Control" parent="MainScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UILayer" type="CanvasLayer" parent="MainScreen"]
+layer = 11
+
+[node name="Settings" type="Node" parent="."]
+script = ExtResource("15_h4if5")
+always_dash = false
+
+[node name="Features" type="Node" parent="."]
+
+[node name="HitStop" type="Node" parent="Features"]
+script = ExtResource("17_nmxwi")
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("18_3og0s")
+bus = ExtResource("19_3pwby")
+
+[node name="Bgm" type="Node" parent="Sounds"]
+
+[node name="Track1" type="AudioStreamPlayer" parent="Sounds/Bgm"]
+bus = &"Bgm"
+
+[node name="Track2" type="AudioStreamPlayer" parent="Sounds/Bgm"]
+bus = &"Bgm"
+
+[node name="TrackExtra" type="AudioStreamPlayer" parent="Sounds/Bgm"]
+bus = &"Bgm"
+
+[node name="SystemSound" type="Node" parent="Sounds"]
+
+[node name="Sound" type="Node" parent="Sounds"]
+
+[node name="Voice" type="Node" parent="Sounds"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sounds"]
+libraries = {
+"": SubResource("AnimationLibrary_taitq")
+}
+
+[node name="ReferenceStash" type="Node" parent="."]
+script = ExtResource("22_ndut1")
+
+[node name="RuntimeState" type="Node" parent="."]
+script = ExtResource("23_2b4hk")

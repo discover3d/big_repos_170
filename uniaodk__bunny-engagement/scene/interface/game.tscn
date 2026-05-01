@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://scene/map/forest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scene/player/player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scene/interface/game.gd" type="Script" id=3]
+[ext_resource path="res://scene/interface/hud.tscn" type="PackedScene" id=4]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 320, 130 )
+
+[node name="game" type="Node2D" groups=["game"]]
+position = Vector2( -23, 306 )
+script = ExtResource( 3 )
+
+[node name="forest" parent="." instance=ExtResource( 1 )]
+position = Vector2( 655, 28 )
+
+[node name="player" parent="." instance=ExtResource( 2 )]
+position = Vector2( 118, -106 )
+scale = Vector2( 3, 3 )
+
+[node name="hud" parent="." instance=ExtResource( 4 )]
+
+[node name="jump" type="TouchScreenButton" parent="."]
+position = Vector2( 23, -202 )
+shape = SubResource( 1 )
+action = "jump"

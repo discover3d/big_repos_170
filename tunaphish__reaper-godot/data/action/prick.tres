@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://model/action.gd" type="Script" id=1]
+[ext_resource path="res://assets/sounds/attack.wav" type="AudioStream" id=2]
+
+[resource]
+script = ExtResource( 1 )
+name = "PRICK"
+description = "Deal quick, weak damage"
+staminaCost = 15
+magicCost = 0
+targetType = 1
+sound = ExtResource( 2 )
+castTimeInMs = 250
+actionType = 0
+potency = 3
+queueState = 3
+considerationFormula = 0
+restriction = 0
+effects = [  ]

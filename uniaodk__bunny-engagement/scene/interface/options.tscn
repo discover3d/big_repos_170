@@ -1,0 +1,166 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://font/ranking.tres" type="DynamicFont" id=1]
+[ext_resource path="res://font/premier_2019.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://sprite/background.png" type="Texture" id=3]
+[ext_resource path="res://scene/interface/btn_carrot.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scene/interface/options.gd" type="Script" id=5]
+[ext_resource path="res://sprite/bunny-ollie.png" type="Texture" id=6]
+[ext_resource path="res://sprite/bunny-theo.png" type="Texture" id=7]
+[ext_resource path="res://sprite/box_select_bunny.png" type="Texture" id=8]
+[ext_resource path="res://font/btn_font.tres" type="DynamicFont" id=9]
+
+[sub_resource type="DynamicFont" id=1]
+size = 22
+font_data = ExtResource( 2 )
+
+[sub_resource type="StyleBoxFlat" id=2]
+content_margin_left = 15.0
+content_margin_right = 15.0
+bg_color = Color( 1, 1, 1, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color( 0, 0, 0, 1 )
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="nickname" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="background" type="Sprite" parent="."]
+position = Vector2( 319.822, 179.973 )
+scale = Vector2( 1.16, 1.35 )
+texture = ExtResource( 3 )
+
+[node name="btn_save" parent="." instance=ExtResource( 4 )]
+anchor_left = -0.281265
+anchor_top = 0.240958
+anchor_right = 0.117359
+anchor_bottom = 0.41333
+margin_left = 372.564
+margin_top = 161.238
+margin_right = 372.444
+margin_bottom = 190.184
+btn_name = "Salvar"
+
+[node name="label" type="Label" parent="."]
+margin_left = 38.0
+margin_top = 26.0
+margin_right = 316.0
+margin_bottom = 48.0001
+custom_fonts/font = ExtResource( 1 )
+text = "Como gostaria de ser chamado?"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="name" type="LineEdit" parent="."]
+margin_left = 34.0
+margin_top = 54.0
+margin_right = 318.0
+margin_bottom = 104.0
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = SubResource( 1 )
+custom_styles/normal = SubResource( 2 )
+max_length = 5
+clear_button_enabled = true
+placeholder_text = "Max 5 caracteres..."
+caret_blink = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="label2" type="Label" parent="."]
+margin_left = 40.0
+margin_top = 120.0
+margin_right = 211.0
+margin_bottom = 142.0
+custom_fonts/font = ExtResource( 1 )
+text = "Escolha seu coelho:"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="hbox_bunny" type="HBoxContainer" parent="."]
+margin_left = 37.0
+margin_top = 155.0
+margin_right = 228.0
+margin_bottom = 185.0
+rect_scale = Vector2( 3, 3 )
+custom_constants/separation = 26
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ollie" type="TextureButton" parent="hbox_bunny"]
+margin_right = 30.0
+margin_bottom = 30.0
+rect_min_size = Vector2( 30, 30 )
+
+[node name="sprite" type="Sprite" parent="hbox_bunny/ollie"]
+texture = ExtResource( 6 )
+centered = false
+hframes = 8
+frame = 1
+
+[node name="box" type="Sprite" parent="hbox_bunny/ollie"]
+position = Vector2( 16.6667, 12 )
+texture = ExtResource( 8 )
+hframes = 2
+
+[node name="name" type="Label" parent="hbox_bunny/ollie"]
+margin_left = 2.66666
+margin_top = 0.333344
+margin_right = 68.6667
+margin_bottom = 47.3333
+rect_scale = Vector2( 0.15, 0.15 )
+custom_fonts/font = ExtResource( 9 )
+text = "Ollie"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="theo" type="TextureButton" parent="hbox_bunny"]
+margin_left = 56.0
+margin_right = 86.0
+margin_bottom = 30.0
+rect_min_size = Vector2( 30, 30 )
+
+[node name="sprite" type="Sprite" parent="hbox_bunny/theo"]
+texture = ExtResource( 7 )
+centered = false
+hframes = 8
+frame = 1
+
+[node name="box" type="Sprite" parent="hbox_bunny/theo"]
+position = Vector2( 16.3333, 12 )
+texture = ExtResource( 8 )
+hframes = 2
+
+[node name="name2" type="Label" parent="hbox_bunny/theo"]
+margin_left = 2.33334
+margin_top = 0.333344
+margin_right = 76.3333
+margin_bottom = 47.3333
+rect_scale = Vector2( 0.15, 0.15 )
+custom_fonts/font = ExtResource( 9 )
+text = "Theo"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[connection signal="pressed" from="btn_save" to="." method="_on_btn_save_pressed"]
+[connection signal="animation_finished" from="btn_save/animation" to="." method="_on_save_btn_animation_finished"]
+[connection signal="pressed" from="hbox_bunny/ollie" to="." method="_on_ollie_pressed"]
+[connection signal="pressed" from="hbox_bunny/theo" to="." method="_on_theo_pressed"]
+
+[editable path="btn_save"]

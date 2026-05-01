@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://model/action.gd" type="Script" id=1]
+[ext_resource path="res://assets/sounds/heal.mp3" type="AudioStream" id=2]
+
+[resource]
+script = ExtResource( 1 )
+name = "RESURRECT"
+description = "Heal less damage on dead target"
+staminaCost = 5
+magicCost = 25
+targetType = 1
+sound = ExtResource( 2 )
+castTimeInMs = 300
+actionType = 3
+potency = 10
+queueState = 3
+considerationFormula = 1
+restriction = 6
+effects = [  ]

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://model/action.gd" type="Script" id=1]
+[ext_resource path="res://assets/sounds/heal.mp3" type="AudioStream" id=2]
+
+[resource]
+script = ExtResource( 1 )
+name = "Invigorate"
+description = "Restores Stamina"
+staminaCost = 0
+magicCost = 15
+targetType = 0
+sound = ExtResource( 2 )
+castTimeInMs = 150
+actionType = 4
+potency = 100
+queueState = 3
+considerationFormula = 1
+restriction = 0
+effects = [  ]

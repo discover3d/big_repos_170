@@ -1,0 +1,192 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://scene/interface/menu.gd" type="Script" id=1]
+[ext_resource path="res://scene/interface/btn_carrot.tscn" type="PackedScene" id=2]
+[ext_resource path="res://sprite/background.png" type="Texture" id=3]
+[ext_resource path="res://sprite/logo_ollie.png" type="Texture" id=4]
+[ext_resource path="res://font/BunnyFunny.ttf" type="DynamicFontData" id=5]
+
+[sub_resource type="Animation" id=1]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("logo:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 311, 110 ) ]
+}
+
+[sub_resource type="Animation" id=2]
+resource_name = "dance"
+length = 4.5
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("logo:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1.5, 3 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 0.0, 5.0, -10.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 1.5, 3 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 311, 110 ), Vector2( 321, 120 ), Vector2( 301, 100 ) ]
+}
+
+[sub_resource type="DynamicFont" id=3]
+size = 23
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+use_filter = true
+extra_spacing_char = 2
+font_data = ExtResource( 5 )
+
+[node name="menu" type="Control"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -320.0
+margin_top = -180.0
+margin_right = 320.0
+margin_bottom = 180.0
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="background" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="sprite" type="Sprite" parent="background"]
+position = Vector2( 320, 180 )
+scale = Vector2( 1.16, 1.32 )
+texture = ExtResource( 3 )
+
+[node name="hbox" type="HBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -262.0
+margin_top = 83.0
+margin_right = 522.0
+margin_bottom = 179.0
+rect_scale = Vector2( 0.7, 0.7 )
+custom_constants/separation = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="start_game" parent="hbox" instance=ExtResource( 2 )]
+anchor_right = 0.0
+anchor_bottom = 0.0
+margin_left = 0.0
+margin_top = 0.0
+margin_right = 260.0
+margin_bottom = 96.0
+rect_min_size = Vector2( 260, 90 )
+
+[node name="label" parent="hbox/start_game" index="3"]
+margin_left = 68.5714
+margin_top = 32.8572
+margin_right = 181.572
+margin_bottom = 83.8572
+rect_scale = Vector2( 0.8, 0.8 )
+
+[node name="ranking" parent="hbox" instance=ExtResource( 2 )]
+anchor_right = 0.0
+anchor_bottom = 0.0
+margin_left = 261.0
+margin_top = 0.0
+margin_right = 521.0
+margin_bottom = 96.0
+rect_min_size = Vector2( 260, 90 )
+btn_name = "Ranking"
+
+[node name="label" parent="hbox/ranking" index="3"]
+margin_left = 60.4286
+margin_top = 32.8572
+margin_right = 173.429
+margin_bottom = 83.8572
+rect_scale = Vector2( 0.8, 0.8 )
+
+[node name="options" parent="hbox" instance=ExtResource( 2 )]
+anchor_right = 0.0
+anchor_bottom = 0.0
+margin_left = 522.0
+margin_top = 0.0
+margin_right = 782.0
+margin_bottom = 96.0
+rect_min_size = Vector2( 260, 90 )
+btn_name = "Opções"
+
+[node name="label" parent="hbox/options" index="3"]
+margin_left = 68.5714
+margin_top = 32.8572
+margin_right = 181.572
+margin_bottom = 83.8572
+rect_scale = Vector2( 0.8, 0.8 )
+
+[node name="logo" type="Sprite" parent="."]
+position = Vector2( 311, 110 )
+scale = Vector2( 1.77638, 1.92169 )
+texture = ExtResource( 4 )
+
+[node name="animation" type="AnimationPlayer" parent="logo"]
+root_node = NodePath("../..")
+autoplay = "dance"
+anims/RESET = SubResource( 1 )
+anims/dance = SubResource( 2 )
+
+[node name="nickname" type="Label" parent="."]
+margin_left = 23.0
+margin_top = 25.0
+margin_right = 132.0
+margin_bottom = 56.0
+custom_fonts/font = SubResource( 3 )
+text = "Nick"
+
+[connection signal="pressed" from="hbox/start_game" to="." method="_on_start_game_pressed"]
+[connection signal="animation_finished" from="hbox/start_game/animation" to="." method="_on_start_game_animation_finished"]
+[connection signal="pressed" from="hbox/ranking" to="." method="_on_ranking_pressed"]
+[connection signal="animation_finished" from="hbox/ranking/animation" to="." method="_on_btn_ranking_animation_finished"]
+[connection signal="pressed" from="hbox/options" to="." method="_on_options_pressed"]
+[connection signal="animation_finished" from="hbox/options/animation" to="." method="_on_options_animation_finished"]
+
+[editable path="hbox/start_game"]
+[editable path="hbox/ranking"]
+[editable path="hbox/options"]

@@ -1,0 +1,202 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=4
+
+_global_script_classes=[ {
+"base": "Option",
+"class": "Action",
+"language": "GDScript",
+"path": "res://model/action.gd"
+}, {
+"base": "Option",
+"class": "Actor",
+"language": "GDScript",
+"path": "res://model/actor.gd"
+}, {
+"base": "Resource",
+"class": "Battle",
+"language": "GDScript",
+"path": "res://model/battle.gd"
+}, {
+"base": "Reference",
+"class": "CellEditor",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/typed_cells/cell_editor.gd"
+}, {
+"base": "CellEditor",
+"class": "CellEditorArray",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/typed_cells/cell_editor_array.gd"
+}, {
+"base": "Option",
+"class": "Covenant",
+"language": "GDScript",
+"path": "res://model/covenant.gd"
+}, {
+"base": "Resource",
+"class": "Emotion",
+"language": "GDScript",
+"path": "res://model/emotion.gd"
+}, {
+"base": "Actor",
+"class": "Enemy",
+"language": "GDScript",
+"path": "res://model/enemy.gd"
+}, {
+"base": "Option",
+"class": "Item",
+"language": "GDScript",
+"path": "res://model/item.gd"
+}, {
+"base": "Actor",
+"class": "Member",
+"language": "GDScript",
+"path": "res://member.gd"
+}, {
+"base": "Resource",
+"class": "Option",
+"language": "GDScript",
+"path": "res://model/option.gd"
+}, {
+"base": "Option",
+"class": "Pocket",
+"language": "GDScript",
+"path": "res://model/pocket.gd"
+}, {
+"base": "GridContainer",
+"class": "SettingsGrid",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/settings_grid.gd"
+}, {
+"base": "Control",
+"class": "SheetsDockEditor",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/typed_editors/dock_base.gd"
+}, {
+"base": "Option",
+"class": "Soul",
+"language": "GDScript",
+"path": "res://soul.gd"
+}, {
+"base": "Reference",
+"class": "SpreadsheetEditFormat",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/import_export/formats_edit/edit_base.gd"
+}, {
+"base": "SpreadsheetEditFormatTres",
+"class": "SpreadsheetEditFormatCsv",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/import_export/formats_edit/edit_csv.gd"
+}, {
+"base": "SpreadsheetEditFormat",
+"class": "SpreadsheetEditFormatTres",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/import_export/formats_edit/edit_tres.gd"
+}, {
+"base": "Reference",
+"class": "SpreadsheetExportFormatCsv",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/import_export/formats_export/export_csv.gd"
+}, {
+"base": "Resource",
+"class": "SpreadsheetImport",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/import_export/spreadsheet_import.gd"
+}, {
+"base": "Reference",
+"class": "SpreadsheetImportFormatCsv",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/import_export/formats_import/import_csv.gd"
+}, {
+"base": "Reference",
+"class": "TextEditingUtils",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/text_editing_utils.gd"
+}, {
+"base": "Button",
+"class": "ThemeIconButton",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/editor_icon_button.gd"
+}, {
+"base": "Control",
+"class": "ThemeStylebox",
+"language": "GDScript",
+"path": "res://addons/resources_speadsheet_view/editor_stylebox_overrider.gd"
+} ]
+_global_script_class_icons={
+"Action": "",
+"Actor": "",
+"Battle": "",
+"CellEditor": "",
+"CellEditorArray": "",
+"Covenant": "",
+"Emotion": "",
+"Enemy": "",
+"Item": "",
+"Member": "",
+"Option": "",
+"Pocket": "",
+"SettingsGrid": "",
+"SheetsDockEditor": "",
+"Soul": "",
+"SpreadsheetEditFormat": "",
+"SpreadsheetEditFormatCsv": "",
+"SpreadsheetEditFormatTres": "",
+"SpreadsheetExportFormatCsv": "",
+"SpreadsheetImport": "",
+"SpreadsheetImportFormatCsv": "",
+"TextEditingUtils": "",
+"ThemeIconButton": "",
+"ThemeStylebox": ""
+}
+
+[addons]
+
+resources_spreadsheet_view/color_rows=true
+resources_spreadsheet_view/color_arrays=true
+resources_spreadsheet_view/array_min_width=128.0
+resources_spreadsheet_view/clip_headers=false
+resources_spreadsheet_view/dupe_arrays=true
+resources_spreadsheet_view/context_menu_on_leftclick=false
+
+[application]
+
+config/name="reaper"
+run/main_scene="res://features/battle/Battle.tscn"
+
+[display]
+
+window/size/width=450
+window/size/height=800
+window/size/resizable=false
+window/handheld/orientation="portrait"
+window/stretch/mode="2d"
+window/stretch/aspect="keep"
+
+[editor_plugins]
+
+enabled=PoolStringArray( "res://addons/resources_speadsheet_view/plugin.cfg" )
+
+[gui]
+
+common/drop_mouse_on_gui_input_disabled=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[physics]
+
+common/enable_pause_aware_picking=true
+
+[rendering]
+
+quality/driver/driver_name="GLES2"
+vram_compression/import_etc=true
+vram_compression/import_etc2=false

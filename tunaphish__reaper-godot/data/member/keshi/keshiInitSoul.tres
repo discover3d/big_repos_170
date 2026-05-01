@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://data/action/attack.tres" type="Resource" id=1]
+[ext_resource path="res://data/action/block.tres" type="Resource" id=2]
+[ext_resource path="res://data/action/stanche.tres" type="Resource" id=3]
+[ext_resource path="res://soul.gd" type="Script" id=4]
+[ext_resource path="res://data/soul/hunter.tres" type="Resource" id=5]
+[ext_resource path="res://data/soul/thief.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 4 )
+name = "ACT"
+description = "Ruff"
+options = [ ExtResource( 1 ), ExtResource( 2 ), ExtResource( 3 ), ExtResource( 5 ), ExtResource( 6 ) ]

@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://features/battle/visual/ActionMenu.gd" type="Script" id=1]
+[ext_resource path="res://assets/sounds/choice-select.wav" type="AudioStream" id=2]
+[ext_resource path="res://assets/sounds/petrified.mp3" type="AudioStream" id=3]
+[ext_resource path="res://assets/sounds/choice-hover.wav" type="AudioStream" id=4]
+
+[node name="ActionMenu" type="Node"]
+script = ExtResource( 1 )
+
+[node name="Modal" type="ToolButton" parent="."]
+modulate = Color( 0, 0, 0, 0.129412 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Popup" type="PanelContainer" parent="."]
+margin_right = 164.0
+margin_bottom = 34.0
+
+[node name="VStack" type="VBoxContainer" parent="Popup"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 157.0
+margin_bottom = 27.0
+
+[node name="Header" type="Label" parent="Popup/VStack"]
+margin_right = 150.0
+margin_bottom = 14.0
+text = "Test"
+
+[node name="PetrifiedFilter" type="Button" parent="Popup"]
+modulate = Color( 1, 1, 1, 0.733333 )
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 157.0
+margin_bottom = 27.0
+rect_min_size = Vector2( 150, 0 )
+
+[node name="Select" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 2 )
+
+[node name="Petrified" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 3 )
+
+[node name="Hover" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 4 )

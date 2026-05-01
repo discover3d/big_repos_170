@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://model/enemy.gd" type="Script" id=1]
+[ext_resource path="res://data/enemy/ava/ava.png" type="Texture" id=2]
+[ext_resource path="res://data/soul/soul.tres" type="Resource" id=3]
+
+[resource]
+script = ExtResource( 1 )
+name = "Ava"
+health = 100
+maxHealth = 100
+tickingHealth = 0
+stamina = 0.0
+maxStamina = 100
+staminaRegenRate = 1
+magic = 100
+maxMagic = 100
+shield = 0.0
+shieldDecayRate = 1
+state = 0
+flow = 0
+soul = ExtResource( 3 )
+emotionalState = {
+0: 0,
+1: 0
+}
+covenants = {
+}
+sprite = ExtResource( 2 )

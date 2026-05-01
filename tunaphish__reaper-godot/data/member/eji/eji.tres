@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://member.gd" type="Script" id=1]
+[ext_resource path="res://data/member/eji/eji.png" type="Texture" id=2]
+[ext_resource path="res://data/member/eji/ejiInitSoul.tres" type="Resource" id=3]
+[ext_resource path="res://data/member/eji/ejiPocket.tres" type="Resource" id=4]
+
+[resource]
+script = ExtResource( 1 )
+name = "Eji"
+health = 100
+maxHealth = 100
+tickingHealth = 0
+stamina = 0
+maxStamina = 100
+staminaRegenRate = 1
+magic = 100
+maxMagic = 100
+shield = 0
+shieldDecayRate = 1
+state = 0
+flow = 0
+soul = ExtResource( 3 )
+pocket = ExtResource( 4 )
+emotionalState = {
+}
+covenants = {
+}
+avatar = ExtResource( 2 )

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://model/action.gd" type="Script" id=1]
+[ext_resource path="res://assets/sounds/heal.mp3" type="AudioStream" id=2]
+
+[resource]
+script = ExtResource( 1 )
+name = "SALVE"
+description = "Heal double bleed on dying target"
+staminaCost = 25
+magicCost = 0
+targetType = 1
+sound = ExtResource( 2 )
+castTimeInMs = 150
+actionType = 2
+potency = 20
+queueState = 3
+considerationFormula = 0
+restriction = 5
+effects = [ 1 ]

@@ -1,0 +1,359 @@
+[gd_scene load_steps=17 format=3 uid="uid://dmfprr35y8ng8"]
+
+[ext_resource type="Script" path="res://addons/RosettaCore/prefab/FreeTopDown/FreeTopDownPlayer.gd" id="1_b700x"]
+[ext_resource type="Texture2D" uid="uid://2pw3rda30h2x" path="res://addons/RosettaCore/assets/Shadow1.png" id="2_lh0sl"]
+[ext_resource type="Texture2D" uid="uid://linsnkia861h" path="res://addons/RosettaCore/example_assets/iru.png" id="3_aalx1"]
+[ext_resource type="Script" path="res://addons/RosettaCore/prefab/FreeTopDown/PlayerController.gd" id="4_clkqv"]
+[ext_resource type="Script" path="res://addons/RosettaCore/prefab/FreeTopDown/velocity_component.gd" id="5_dm70u"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_imlmr"]
+radius = 3.0
+height = 12.0
+
+[sub_resource type="Animation" id="Animation_vl2l8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InteractArea2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InteractArea2D/CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 19.5)]
+}
+
+[sub_resource type="Animation" id="Animation_gn8ia"]
+resource_name = "awake"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_qa1rb"]
+resource_name = "sleep"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [16]
+}
+
+[sub_resource type="Animation" id="Animation_du1ef"]
+resource_name = "walk_down"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InteractArea2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InteractArea2D/CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 19.5)]
+}
+
+[sub_resource type="Animation" id="Animation_suq6k"]
+resource_name = "walk_left"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15, 12]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InteractArea2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5708]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InteractArea2D/CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 12)]
+}
+
+[sub_resource type="Animation" id="Animation_uodlt"]
+resource_name = "walk_right"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InteractArea2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5708]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InteractArea2D/CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 12)]
+}
+
+[sub_resource type="Animation" id="Animation_tncqw"]
+resource_name = "walk_up"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InteractArea2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.14159]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InteractArea2D/CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ip8g"]
+_data = {
+"RESET": SubResource("Animation_vl2l8"),
+"awake": SubResource("Animation_gn8ia"),
+"sleep": SubResource("Animation_qa1rb"),
+"walk_down": SubResource("Animation_du1ef"),
+"walk_left": SubResource("Animation_suq6k"),
+"walk_right": SubResource("Animation_uodlt"),
+"walk_up": SubResource("Animation_tncqw")
+}
+
+[sub_resource type="GDScript" id="GDScript_el1rs"]
+script/source = "extends Node
+
+@export var anim: AnimationPlayer
+signal facing_updated
+# var facing = Vector2.DOWN
+
+
+func _physics_process(delta: float) -> void:
+	var character = get_parent() as CharacterBody2D
+	if not character.active: return
+	if character.velocity.length_squared() <= 10:
+		anim.pause()
+		return
+	var facing_direction = character.velocity.normalized()
+	if abs(facing_direction.x) < 0.3:
+		if facing_direction.y > 0:
+			anim.play(\"walk_down\")
+		else:
+			anim.play(\"walk_up\")
+	elif facing_direction.x > 0:
+		anim.play(\"walk_right\")
+	else:
+		anim.play(\"walk_left\")
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kj3vf"]
+radius = 10.5
+height = 25.0
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("velocity_component")]
+scale = Vector2(2, 2)
+motion_mode = 1
+script = ExtResource("1_b700x")
+velocity_component = NodePath("VelocityComponent")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_lh0sl")
+offset = Vector2(0, -16)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("3_aalx1")
+offset = Vector2(0, -20)
+hframes = 4
+vframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_imlmr")
+
+[node name="Controller" type="Node" parent="."]
+script = ExtResource("4_clkqv")
+move_speed = 200
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_0ip8g")
+}
+
+[node name="CharacterFacing" type="Node" parent="." node_paths=PackedStringArray("anim")]
+script = SubResource("GDScript_el1rs")
+anim = NodePath("../AnimationPlayer")
+
+[node name="VelocityComponent" type="Node" parent="."]
+script = ExtResource("5_dm70u")
+max_speed = 300.0
+friction = 50.0
+acceleration = 10.0
+
+[node name="InteractArea2D" type="Area2D" parent="."]
+position = Vector2(0, -11)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea2D"]
+position = Vector2(0, 19.5)
+shape = SubResource("CapsuleShape2D_kj3vf")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(-7, -43.5)
+scale = Vector2(0.03, 0.03)
+
+[node name="Label" type="Label" parent="Icon"]
+offset_left = -83.3335
+offset_top = -166.667
+offset_right = 416.667
+offset_bottom = 515.333
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.694118)
+theme_override_constants/outline_size = 60
+theme_override_font_sizes/font_size = 300
+text = "？
+"
+
+[connection signal="area_entered" from="InteractArea2D" to="." method="_on_interact_area_2d_area_entered"]
+[connection signal="area_exited" from="InteractArea2D" to="." method="_on_interact_area_2d_area_exited"]
+[connection signal="body_entered" from="InteractArea2D" to="." method="_on_interact_area_2d_body_entered"]
+[connection signal="body_exited" from="InteractArea2D" to="." method="_on_interact_area_2d_body_exited"]

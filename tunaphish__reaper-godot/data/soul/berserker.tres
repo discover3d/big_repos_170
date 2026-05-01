@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://soul.gd" type="Script" id=1]
+[ext_resource path="res://data/action/bloodlust.tres" type="Resource" id=2]
+[ext_resource path="res://data/action/revenge.tres" type="Resource" id=3]
+[ext_resource path="res://data/action/cleave.tres" type="Resource" id=4]
+[ext_resource path="res://data/action/hemorrhage.tres" type="Resource" id=5]
+
+[resource]
+script = ExtResource( 1 )
+name = "BERSERKER"
+description = "A soul who thrives in the heat of battle"
+options = [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ) ]

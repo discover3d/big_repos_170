@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=8 format=2]
+
+[ext_resource path="res://data/action/attack.tres" type="Resource" id=1]
+[ext_resource path="res://data/soul/knight.tres" type="Resource" id=2]
+[ext_resource path="res://soul.gd" type="Script" id=3]
+[ext_resource path="res://data/action/stanche.tres" type="Resource" id=4]
+[ext_resource path="res://data/action/charged.tres" type="Resource" id=5]
+[ext_resource path="res://data/soul/berserker.tres" type="Resource" id=6]
+[ext_resource path="res://data/soul/fencer.tres" type="Resource" id=7]
+
+[resource]
+script = ExtResource( 3 )
+name = "ACT"
+description = "Hi"
+options = [ ExtResource( 1 ), ExtResource( 2 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ) ]

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://member.gd" type="Script" id=1]
+[ext_resource path="res://data/member/keshi/keshiPocket.tres" type="Resource" id=2]
+[ext_resource path="res://data/member/keshi/keshiInitSoul.tres" type="Resource" id=3]
+[ext_resource path="res://data/member/keshi/keshi.png" type="Texture" id=4]
+
+[resource]
+script = ExtResource( 1 )
+name = "Keshi"
+health = 75
+maxHealth = 100
+tickingHealth = 0
+stamina = 0
+maxStamina = 100
+staminaRegenRate = 2
+magic = 100
+maxMagic = 100
+shield = 0
+shieldDecayRate = 1
+state = 0
+flow = 0
+soul = ExtResource( 3 )
+pocket = ExtResource( 2 )
+emotionalState = {
+2: 0
+}
+covenants = {
+}
+avatar = ExtResource( 4 )

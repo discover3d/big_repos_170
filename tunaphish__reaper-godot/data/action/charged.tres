@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://model/action.gd" type="Script" id=1]
+[ext_resource path="res://assets/sounds/charged.mp3" type="AudioStream" id=2]
+
+[resource]
+script = ExtResource( 1 )
+name = "CHARGED"
+description = "Deal Double Damage"
+staminaCost = 25
+magicCost = 25
+targetType = 1
+sound = ExtResource( 2 )
+castTimeInMs = 1000
+actionType = 0
+potency = 25
+queueState = 3
+considerationFormula = 0
+restriction = 0
+effects = [ 1 ]

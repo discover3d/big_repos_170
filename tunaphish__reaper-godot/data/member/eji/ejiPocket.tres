@@ -1,0 +1,9 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://data/item/potion.tres" type="Resource" id=1]
+[ext_resource path="res://model/pocket.gd" type="Script" id=2]
+
+[resource]
+script = ExtResource( 2 )
+name = "Pocket"
+items = [ [ ExtResource( 1 ), 1 ] ]

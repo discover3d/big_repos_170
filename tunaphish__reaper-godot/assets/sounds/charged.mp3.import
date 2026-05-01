@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/charged.mp3-9222e1a2bbbd1ef029c5130f56055289.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/charged.mp3"
+dest_files=[ "res://.import/charged.mp3-9222e1a2bbbd1ef029c5130f56055289.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=8 format=2]
+
+[ext_resource path="res://data/enemy/yun/yun.tres" type="Resource" id=1]
+[ext_resource path="res://data/member/keshi/keshi.tres" type="Resource" id=2]
+[ext_resource path="res://data/member/eji/eji.tres" type="Resource" id=3]
+[ext_resource path="res://assets/foregrounds/apothecary.png" type="Texture" id=4]
+[ext_resource path="res://model/battle.gd" type="Script" id=5]
+[ext_resource path="res://data/member/elise/elise.tres" type="Resource" id=6]
+[ext_resource path="res://assets/backgrounds/apothecary.png" type="Texture" id=7]
+
+[resource]
+script = ExtResource( 5 )
+party = [ ExtResource( 3 ), ExtResource( 2 ), ExtResource( 6 ) ]
+enemies = [ ExtResource( 1 ) ]
+background = ExtResource( 7 )
+foreground = ExtResource( 4 )

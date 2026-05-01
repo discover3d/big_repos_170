@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/restriction-violated.mp3-109aa064e77f4258891b43747c2f54ae.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/restriction-violated.mp3"
+dest_files=[ "res://.import/restriction-violated.mp3-109aa064e77f4258891b43747c2f54ae.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0
